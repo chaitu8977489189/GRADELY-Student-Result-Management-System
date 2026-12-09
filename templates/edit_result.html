@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Result | GRADELY</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main style="max-width:600px; margin:60px auto; padding:25px;">
+        <h1>Edit Student Result</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <label>Subject</label>
+            <input type="text" name="subject" value="{{ result.subject }}" required>
+
+            <label>Maximum Marks</label>
+            <input type="number" name="max_marks" min="1" value="{{ result.max_marks }}" required>
+
+            <label>Marks Obtained</label>
+            <input type="number" name="marks_obtained" min="0" max="{{ result.max_marks }}" step="0.01" value="{{ result.marks_obtained }}" required>
+
+            <button type="submit">Update Result</button>
+        </form>
+
+        <p><a href="{{ url_for('manage_results') }}">Back to Results</a></p>
+    </main>
+</body>
+</html>

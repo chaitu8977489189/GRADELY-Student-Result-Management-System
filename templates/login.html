@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRADELY | Student Portal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="background">
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+        <div class="orb orb3"></div>
+    </div>
+
+    <main class="login-container">
+
+        <section class="welcome-section">
+            <div class="brand">
+                <div class="brand-icon">G</div>
+                <span>GRADELY</span>
+            </div>
+
+            <div class="welcome-content">
+                <span class="tag">SMART ACADEMIC MANAGEMENT</span>
+
+                <h1>Your journey.<br>
+                    Your progress.<br>
+                    <span>Your future.</span>
+                </h1>
+
+                <p>One intelligent platform to manage your academic life, track your performance and celebrate every achievement.</p>
+
+                <div class="stats">
+                    <div>
+                        <h2>01</h2>
+                        <span>Academic Portal</span>
+                    </div>
+                    <div>
+                        <h2>100%</h2>
+                        <span>Performance Focus</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-text">
+                © 2026 GRADELY. All rights reserved.
+            </div>
+        </section>
+
+        <section class="form-section">
+            <div class="form-box">
+
+                <div class="mobile-brand">GRADELY</div>
+
+                <span class="welcome-label">WELCOME BACK</span>
+                <h2>Sign in to your account</h2>
+                <p class="subtitle">Enter your credentials to access your portal.</p>
+
+               
+<form method="POST" action="{{ url_for('login') }}">
+
+    <label for="username">Username / Hall Ticket Number</label>
+
+    <input
+        type="text"
+        id="username"
+        name="username"
+        placeholder="Enter your ID"
+        required
+    >
+
+    <div class="password-heading">
+        <label for="password">Password</label>
+    </div>
+
+    <input
+        type="password"
+        id="password"
+        name="password"
+        placeholder="Enter your password"
+        required
+    >
+
+    <div class="remember">
+        <input type="checkbox" id="remember">
+        <label for="remember">Remember me</label>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="login-error">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <button type="submit">
+        Sign In <span>→</span>
+    </button>
+
+</form>
+
+
+                <div class="divider"><span>SECURE STUDENT ACCESS</span></div>
+
+                <p class="bottom-text">Need help? Contact your academic administrator.</p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/animations.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marks Management | GRADELY</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .results-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .results-panel {
+            padding: 25px;
+            border-radius: 18px;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.12);
+            margin-bottom: 25px;
+        }
+
+        .results-panel input,
+        .results-panel select {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 16px;
+            border-radius: 9px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.08);
+            color: inherit;
+        }
+
+        .results-panel select option {
+            color: #111;
+        }
+
+        .results-panel button {
+            padding: 12px 22px;
+            border: 0;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .results-table th,
+        .results-table td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .results-table th {
+            color: #8ddcff;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        .action-link {
+            color: #8ddcff;
+            text-decoration: none;
+            margin-right: 10px;
+        }
+
+        .flash-message {
+            margin-bottom: 15px;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .flash-message.error {
+            background: rgba(255,70,70,0.15);
+        }
+
+        .flash-message.success {
+            background: rgba(50,220,140,0.15);
+        }
+
+        /* CSV Export Button */
+        .export-btn {
+            display: inline-block;
+            padding: 11px 20px;
+            margin-bottom: 18px;
+            background: #16a36a;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .export-btn:hover {
+            background: #118052;
+            transform: translateY(-2px);
+        }
+
+        /* SEARCH AND FILTER */
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-btn {
+            background: #6554d9;
+            color: white;
+        }
+
+        .clear-btn {
+            background: #39445f;
+            color: white;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 9px;
+            font-weight: 600;
+        }
+
+        @media(max-width: 650px) {
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="results-container">
+
+        <div class="results-header">
+            <div>
+                <h1>Marks Management</h1>
+                <p>Add and manage student academic results.</p>
+            </div>
+
+            <a href="{{ url_for('admin_dashboard') }}">← Back to Dashboard</a>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash-message {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <!-- ADD STUDENT MARKS -->
+        <section class="results-panel">
+            <h2>Add Student Marks</h2>
+
+            <form method="POST">
+                <label>Select Student</label>
+
+                <select name="student_id" required>
+                    <option value="">Choose a student</option>
+
+                    {% for student in students %}
+                    <option value="{{ student.id }}">
+                        {{ student.full_name or student.username }} ({{ student.username }})
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label>Subject Name</label>
+                <input type="text" name="subject"
+                       placeholder="e.g. Mathematics" required>
+
+                <label>Maximum Marks</label>
+                <input type="number" name="max_marks"
+                       min="1" value="100" required>
+
+                <label>Marks Obtained</label>
+                <input type="number" name="marks_obtained"
+                       min="0" step="0.01"
+                       placeholder="Enter marks" required>
+
+                <button type="submit">Add Result</button>
+            </form>
+        </section>
+
+        <!-- SEARCH AND FILTER -->
+        <section class="results-panel">
+            <h2>Search & Filter Results</h2>
+
+            <form method="GET" action="{{ url_for('manage_results') }}">
+
+                <div class="filter-grid">
+
+                    <div>
+                        <label>Student Name / Hall Ticket Number</label>
+                        <input
+                            type="text"
+                            name="search"
+                            placeholder="Enter student name or ID"
+                            value="{{ search_query }}"
+                        >
+                    </div>
+
+                    <div>
+                        <label>Department</label>
+                        <input
+                            type="text"
+                            name="department"
+                            placeholder="e.g. ECE"
+                            value="{{ department_filter }}"
+                        >
+                    </div>
+
+                    <div>
+                        <label>Semester</label>
+                        <select name="semester">
+                            <option value="">All Semesters</option>
+
+                            {% for sem in range(1, 9) %}
+                            <option value="{{ sem }}"
+                                {% if semester_filter == sem|string %}selected{% endif %}>
+                                Semester {{ sem }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Subject</label>
+                        <input
+                            type="text"
+                            name="subject"
+                            placeholder="Enter subject name"
+                            value="{{ subject_filter }}"
+                        >
+                    </div>
+
+                </div>
+
+                <div class="filter-actions">
+                    <button type="submit" class="search-btn">
+                        Search Results
+                    </button>
+
+                    <a href="{{ url_for('manage_results') }}"
+                       class="clear-btn">
+                        Clear Filters
+                    </a>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- STUDENT RESULTS -->
+        <section class="results-panel">
+            <h2>Student Results</h2>
+
+            <a href="{{ url_for('export_results') }}"
+               class="export-btn">
+                &#128190; Export Results to CSV
+            </a>
+
+            <div class="table-wrap">
+                <table class="results-table">
+
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Hall Ticket</th>
+                            <th>Department</th>
+                            <th>Semester</th>
+                            <th>Subject</th>
+                            <th>Marks</th>
+                            <th>Percentage</th>
+                            <th>Grade</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for result in results %}
+                        <tr>
+                            <td>
+                                {{ result.student.full_name or result.student.username }}
+                            </td>
+
+                            <td>{{ result.student.username }}</td>
+                            <td>{{ result.student.department or "N/A" }}</td>
+                            <td>{{ result.student.semester or "N/A" }}</td>
+                            <td>{{ result.subject }}</td>
+
+                            <td>
+                                {{ result.marks_obtained }} / {{ result.max_marks }}
+                            </td>
+
+                            <td>{{ "%.2f"|format(result.percentage) }}%</td>
+                            <td>{{ result.grade }}</td>
+
+                            <td>
+                                <a class="action-link"
+                                   href="{{ url_for('edit_result', result_id=result.id) }}">
+                                    Edit
+                                </a>
+
+                                <form method="POST"
+                                      action="{{ url_for('delete_result', result_id=result.id) }}"
+                                      style="display:inline;">
+
+                                    <button type="submit"
+                                            onclick="return confirm('Delete this result?')">
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+
+                        {% else %}
+                        <tr>
+                            <td colspan="9">No matching results found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+
+<!-- PAGINATION -->
+
+{% if pagination and pagination.pages > 1 %}
+
+<div class="pagination">
+
+    {% if pagination.has_prev %}
+    <a href="{{ url_for('manage_results',
+        page=pagination.prev_num,
+        search=search_query,
+        department=department_filter,
+        semester=semester_filter,
+        subject=subject_filter) }}">
+        ← Previous
+    </a>
+    {% endif %}
+
+    <span>
+        Page {{ pagination.page }} of {{ pagination.pages }}
+    </span>
+
+    {% if pagination.has_next %}
+    <a href="{{ url_for('manage_results',
+        page=pagination.next_num,
+        search=search_query,
+        department=department_filter,
+        semester=semester_filter,
+        subject=subject_filter) }}">
+        Next →
+    </a>
+    {% endif %}
+
+</div>
+
+{% endif %}
+
+            </div>
+        </section>
+
+    </main>
+</body>
+</html>

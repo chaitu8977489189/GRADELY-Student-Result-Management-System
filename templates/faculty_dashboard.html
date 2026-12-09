@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Dashboard | GRADELY</title>
+
+    <style>
+        body {
+            background: #080b19;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .header {
+            background: #151b30;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: #151b30;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .subject {
+            background: #202943;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 12px 0;
+        }
+
+        .logout {
+            color: #a99aff;
+            text-decoration: none;
+        }
+
+        .muted {
+            color: #9ba5c0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Faculty Dashboard</h1>
+
+        <h2>Welcome, {{ faculty.full_name }}</h2>
+
+        <p class="muted">
+            Department: {{ faculty.department }}
+        </p>
+
+        <a class="logout" href="{{ url_for('logout') }}">
+            Logout →
+        </a>
+    </div>
+
+    <div class="card">
+        <h2>My Assigned Subjects</h2>
+        <a href="{{ url_for('faculty_results') }}"
+   style="display:inline-block;
+          padding:12px 20px;
+          background:#7657e8;
+          color:white;
+          text-decoration:none;
+          border-radius:8px;
+          margin:15px 0;">
+    📝 Manage Student Results
+</a>
+
+        {% for item in assigned_subjects %}
+
+            <div class="subject">
+                <h3>{{ item.subject }}</h3>
+
+                <p class="muted">
+                    Department: {{ item.department }}
+                </p>
+
+                <p class="muted">
+                    Semester: {{ item.semester }}
+                </p>
+            </div>
+
+        {% else %}
+
+            <p class="muted">
+                No subjects have been assigned yet.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

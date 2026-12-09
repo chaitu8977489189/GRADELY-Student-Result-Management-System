@@ -1,0 +1,1110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRADELY | Admin Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 35px;
+            background: #080b19;
+            color: white;
+            font-family: Inter, sans-serif;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .brand {
+            font: 800 28px Outfit;
+            color: #a994ff;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        a {
+            color: white;
+            text-decoration: none;
+            background: #704ee2;
+            padding: 11px 17px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        a:hover {
+            background: #896df0;
+            transform: translateY(-2px);
+        }
+
+        .welcome {
+            margin-top: 55px;
+        }
+
+        .eyebrow {
+            color: #a994ff;
+            letter-spacing: 2px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        h1 {
+            font: 700 38px Outfit;
+            margin: 12px 0;
+        }
+
+        .subtitle {
+            color: #9ba5c0;
+            line-height: 1.6;
+        }
+
+        .section-title {
+            font: 600 22px Outfit;
+            margin-top: 45px;
+            margin-bottom: 18px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: #151d36;
+            border: 1px solid #303954;
+            padding: 25px;
+            border-radius: 17px;
+            transition: 0.25s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #8065e9;
+        }
+
+        .card-label {
+            color: #9ba5c0;
+            font-size: 13px;
+        }
+
+        .card-value {
+            font: 700 30px Outfit;
+            margin-top: 14px;
+            color: #ffffff;
+        }
+
+        .card-icon {
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        /* MANAGEMENT */
+
+        .management {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .management .card h2 {
+            font: 600 21px Outfit;
+            margin: 12px 0 20px;
+        }
+
+        .management .card a {
+            display: inline-block;
+        }
+
+        /* ANALYTICS */
+
+        .analytics {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        /* DEPARTMENT STATISTICS */
+
+        .dashboard-section {
+            background: #151d36;
+            border: 1px solid #303954;
+            border-radius: 17px;
+            padding: 25px;
+        }
+
+        .dashboard-section h2 {
+            font: 600 21px Outfit;
+            margin-bottom: 20px;
+        }
+
+        .department-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .department-stat-card {
+            background: #1c2745;
+            border: 1px solid #354366;
+            border-radius: 14px;
+            padding: 20px;
+            transition: 0.25s;
+            min-width: 0;
+        }
+
+        .department-stat-card:hover {
+            transform: translateY(-4px);
+            border-color: #8065e9;
+        }
+
+        .department-icon {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #302958;
+            border-radius: 13px;
+            font-size: 29px;
+            margin-bottom: 15px;
+        }
+
+        .department-stat-card h3 {
+            font: 600 16px Outfit;
+            color: #d9d4ff;
+            overflow-wrap: anywhere;
+        }
+
+        .department-stat-card .stat-number {
+            font: 700 32px Outfit;
+            color: #a994ff;
+            margin-top: 10px;
+        }
+
+        .department-stat-card span {
+            display: block;
+            color: #9ba5c0;
+            font-size: 12px;
+            margin-top: 3px;
+        }
+
+        .department-empty {
+            color: #9ba5c0;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* DEPARTMENT PERFORMANCE COMPARISON */
+
+        .department-performance {
+            grid-column: 1 / -1;
+            background: #151d36;
+            border: 1px solid #303954;
+            border-radius: 17px;
+            padding: 25px;
+        }
+
+        .department-performance h2 {
+            font: 600 21px Outfit;
+            margin-bottom: 25px;
+        }
+
+        .performance-item {
+            background: #1c2745;
+            border: 1px solid #354366;
+            border-radius: 13px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .performance-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .performance-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .performance-heading h3 {
+            font: 600 17px Outfit;
+            color: #d9d4ff;
+        }
+
+        .performance-heading span {
+            color: #a994ff;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .performance-label {
+            display: flex;
+            justify-content: space-between;
+            color: #aeb9d2;
+            font-size: 12px;
+            margin: 12px 0 8px;
+        }
+
+        .performance-label strong {
+            color: white;
+        }
+
+        .performance-bar {
+            height: 10px;
+            background: #303954;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .performance-fill {
+            height: 100%;
+            border-radius: 20px;
+            transition: width 0.5s ease;
+        }
+
+        .average-fill {
+            background: linear-gradient(90deg, #704ee2, #a994ff);
+        }
+
+        .pass-fill {
+            background: linear-gradient(90deg, #0da879, #28c5d8);
+        }
+
+        /* GRADE DISTRIBUTION */
+
+        .grade-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 13px 0;
+            border-bottom: 1px solid #303954;
+        }
+
+        .grade-row:last-child {
+            border: none;
+        }
+
+        .grade-label {
+            color: #cbd3e8;
+            width: 75px;
+            font-size: 13px;
+        }
+
+        .grade-bar {
+            flex: 1;
+            height: 9px;
+            background: #293451;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .grade-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #704ee2, #28c5d8);
+            border-radius: 20px;
+            transition: width 0.5s ease;
+        }
+
+        .grade-count {
+            color: #b7a5ff;
+            font-weight: 700;
+            width: 25px;
+            text-align: right;
+        }
+
+        /* TOP STUDENTS */
+
+        .student-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 14px 0;
+            border-bottom: 1px solid #303954;
+        }
+
+        .student-row:last-child {
+            border: none;
+        }
+
+        .student-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .student-id {
+            color: #8f9bb8;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .student-score {
+            color: #a994ff;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .empty {
+            color: #9ba5c0;
+            padding: 15px 0;
+        }
+
+        footer {
+            text-align: center;
+            color: #66718e;
+            margin-top: 60px;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media(max-width: 900px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .management {
+                grid-template-columns: 1fr;
+            }
+
+            .analytics {
+                grid-template-columns: 1fr;
+            }
+
+            .department-performance {
+                grid-column: auto;
+            }
+        }
+
+        @media(max-width: 650px) {
+            body {
+                padding: 20px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+
+            .welcome {
+                margin-top: 35px;
+            }
+
+            .actions {
+                width: 100%;
+            }
+
+            .actions a {
+                flex: 1;
+                text-align: center;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .department-stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .performance-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        /* SUBJECT-WISE PERFORMANCE ANALYTICS */
+
+.subject-analytics {
+    grid-column: 1 / -1;
+    background: #151d36;
+    border: 1px solid #303954;
+    border-radius: 20px;
+    padding: 28px;
+    margin-top: 10px;
+}
+
+.subject-analytics .section-header {
+    margin-bottom: 25px;
+}
+
+.subject-analytics .section-header h2 {
+    font: 600 22px Outfit;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.subject-analytics .section-header p {
+    color: #9ba5c0;
+    font-size: 13px;
+}
+
+.subject-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+}
+
+.subject-card {
+    background: linear-gradient(145deg, #202b4b, #18213b);
+    border: 1px solid #354366;
+    border-radius: 17px;
+    padding: 24px;
+    transition: 0.3s ease;
+}
+
+.subject-card:hover {
+    transform: translateY(-6px);
+    border-color: #a994ff;
+    box-shadow: 0 12px 30px rgba(112, 78, 226, 0.18);
+}
+
+.subject-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.subject-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #302958;
+    border-radius: 14px;
+    font-size: 23px;
+}
+
+.subject-tag {
+    background: #302958;
+    color: #c4b5fd;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.subject-average h3 {
+    font: 700 36px Outfit;
+    color: #a994ff;
+}
+
+.subject-average p {
+    color: #9ba5c0;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.subject-progress {
+    margin-top: 25px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    color: #aeb9d2;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.progress-info strong {
+    color: #28c5a0;
+}
+
+.subject-progress-track {
+    height: 9px;
+    background: #303954;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.subject-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #704ee2, #28c5d8);
+    border-radius: 20px;
+}
+
+.subject-details {
+    border-top: 1px solid #354366;
+    margin-top: 23px;
+    padding-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.subject-detail-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    color: #aeb9d2;
+    font-size: 12px;
+}
+
+.subject-detail-item strong {
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.empty-subject {
+    text-align: center;
+    padding: 35px;
+    color: #9ba5c0;
+    background: #1c2745;
+    border-radius: 15px;
+}
+
+.empty-subject div {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.empty-subject h3 {
+    color: white;
+    margin-bottom: 8px;
+}
+
+@media(max-width: 650px) {
+    .subject-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .subject-analytics {
+        padding: 18px;
+    }
+}
+
+/* ==============================
+   FACULTY ANALYTICS
+============================== */
+
+.faculty-analytics {
+    grid-column: 1 / -1;
+    background: #151d36;
+    border: 1px solid #303954;
+    border-radius: 20px;
+    padding: 28px;
+    margin-top: 10px;
+}
+
+.faculty-analytics h2 {
+    font: 600 22px Outfit;
+    margin-bottom: 8px;
+}
+
+.faculty-analytics .section-description {
+    color: #9ba5c0;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.faculty-summary {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.faculty-summary-card {
+    background: #1c2745;
+    border: 1px solid #354366;
+    border-radius: 14px;
+    padding: 22px;
+}
+
+.faculty-summary-card span {
+    color: #9ba5c0;
+    font-size: 13px;
+}
+
+.faculty-summary-card h3 {
+    font: 700 30px Outfit;
+    color: #a994ff;
+    margin-top: 10px;
+}
+
+.faculty-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.faculty-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.faculty-table th,
+.faculty-table td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #303954;
+    font-size: 13px;
+}
+
+.faculty-table th {
+    color: #b7a5ff;
+    background: #1c2745;
+    font-weight: 700;
+}
+
+.faculty-table td {
+    color: #dce3f5;
+}
+
+.faculty-table tr:hover td {
+    background: #1c2745;
+}
+
+.faculty-count {
+    color: #a994ff;
+    font-weight: 700;
+}
+
+.faculty-empty {
+    color: #9ba5c0;
+    padding: 20px 0;
+    text-align: center;
+}
+
+@media(max-width: 650px) {
+    .faculty-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .faculty-analytics {
+        padding: 18px;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="brand">GRADELY.</div>
+
+        <div class="actions">
+            <a href="{{ url_for('manage_students') }}">Students</a>
+            <a href="{{ url_for('manage_results') }}">Results</a>
+            <a href="{{ url_for('logout') }}">Logout ↗</a>
+        </div>
+    </div>
+
+    <!-- WELCOME -->
+    <div class="welcome">
+        <div class="eyebrow">ADMINISTRATION PORTAL</div>
+        <h1>Welcome, Administrator!</h1>
+        <p class="subtitle">
+            Here's an overview of your institution's academic performance.
+        </p>
+    </div>
+
+    <!-- ACADEMIC OVERVIEW -->
+    <h2 class="section-title">Academic Overview</h2>
+
+    <div class="stats">
+        <div class="card">
+            <div class="card-icon">👨‍🎓</div>
+            <div class="card-label">Total Students</div>
+            <div class="card-value">{{ total_students }}</div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📚</div>
+            <div class="card-label">Total Results</div>
+            <div class="card-value">{{ total_results }}</div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📊</div>
+            <div class="card-label">Average Percentage</div>
+            <div class="card-value">{{ "%.1f"|format(average_percentage) }}%</div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🏆</div>
+            <div class="card-label">Pass Percentage</div>
+            <div class="card-value">{{ "%.1f"|format(pass_percentage) }}%</div>
+        </div>
+    </div>
+
+    <!-- MANAGEMENT PORTAL -->
+    <h2 class="section-title">Management Portal</h2>
+
+    <div class="management">
+        <div class="card">
+            <div class="card-icon">👨‍🎓</div>
+            <p class="card-label">Student Management</p>
+            <h2>Manage Students</h2>
+            <a href="{{ url_for('manage_students') }}">Open Students ↗</a>
+        </div>
+<div class="card">
+    <div class="card-icon">👨‍🏫</div>
+    <p class="card-label">Faculty Management</p>
+    <h2>Manage Faculty</h2>
+    <a href="{{ url_for('manage_faculty') }}">Open Faculty ↗</a>
+</div>
+        <div class="card">
+            <div class="card-icon">📚</div>
+            <p class="card-label">Academic Management</p>
+            <h2>Manage Results</h2>
+            <a href="{{ url_for('manage_results') }}">Open Results ↗</a>
+        </div>
+    </div>
+
+    <!-- PERFORMANCE ANALYTICS -->
+    <h2 class="section-title">Performance Analytics</h2>
+
+    <div class="analytics">
+
+        <!-- DEPARTMENT STATISTICS -->
+        <div class="dashboard-section">
+            <h2>Department-wise Student Statistics</h2>
+
+            <div class="department-stats-grid">
+                {% for department, count in department_distribution.items() %}
+                <div class="department-stat-card">
+
+                    <div class="department-icon">
+                        {% set dept = department|upper %}
+
+                        {% if 'ECE' in dept or 'ELECTRONIC' in dept %}
+                            📡
+                        {% elif 'CSE' in dept or 'COMPUTER' in dept %}
+                            💻
+                        {% elif 'EEE' in dept or 'ELECTRICAL' in dept %}
+                            ⚡
+                        {% elif 'CIVIL' in dept %}
+                            🏗️
+                        {% elif 'MECHANICAL' in dept or 'MECH' in dept %}
+                            ⚙️
+                        {% elif 'CHEMICAL' in dept %}
+                            🧪
+                        {% elif 'BIOTECH' in dept %}
+                            🧬
+                        {% elif 'AEROSPACE' in dept or 'AERONAUTICAL' in dept %}
+                            ✈️
+                        {% elif 'AI' in dept or 'DATA SCIENCE' in dept %}
+                            🤖
+                        {% elif 'ARCHITECTURE' in dept %}
+                            📐
+                        {% elif 'MINING' in dept %}
+                            ⛏️
+                        {% elif 'METALLURGY' in dept %}
+                            🔩
+                        {% elif 'AGRICULTURE' in dept %}
+                            🌱
+                        {% else %}
+                            🎓
+                        {% endif %}
+                    </div>
+
+                    <h3>{{ department }}</h3>
+                    <p class="stat-number">{{ count }}</p>
+                    <span>Students</span>
+                </div>
+                {% else %}
+                <p class="department-empty">No department data available.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- DEPARTMENT PERFORMANCE COMPARISON -->
+        <div class="department-performance">
+            <h2>Department Performance Comparison</h2>
+
+            {% for department, data in department_performance.items() %}
+            <div class="performance-item">
+
+                <div class="performance-heading">
+                    <h3>{{ department }}</h3>
+                    <span>{{ "%.1f"|format(data.average_percentage) }}% Average</span>
+                </div>
+
+                <div class="performance-label">
+                    <span>Average Percentage</span>
+                    <strong>{{ "%.1f"|format(data.average_percentage) }}%</strong>
+                </div>
+
+                <div class="performance-bar">
+                    <div class="performance-fill average-fill"
+                         style="width: {{ [data.average_percentage, 100]|min }}%;">
+                    </div>
+                </div>
+
+                <div class="performance-label">
+                    <span>Pass Percentage</span>
+                    <strong>{{ "%.1f"|format(data.pass_percentage) }}%</strong>
+                </div>
+
+                <div class="performance-bar">
+                    <div class="performance-fill pass-fill"
+                         style="width: {{ [data.pass_percentage, 100]|min }}%;">
+                    </div>
+                </div>
+
+            </div>
+            {% else %}
+            <p class="empty">No department performance data available yet.</p>
+            {% endfor %}
+        </div>
+
+<!-- Subject-wise Performance Analytics -->
+<div class="section subject-analytics">
+
+    <div class="section-header">
+        <div>
+            <h2>📚 Subject-wise Performance Analytics</h2>
+            <p>Detailed academic performance across subjects</p>
+        </div>
+    </div>
+
+    {% if subject_performance %}
+
+    <div class="subject-grid">
+
+        {% for subject, data in subject_performance.items() %}
+
+        <div class="subject-card">
+
+            <div class="subject-card-header">
+                <div class="subject-icon">📖</div>
+                <span class="subject-tag">{{ subject }}</span>
+            </div>
+
+            <div class="subject-average">
+                <h3>{{ "%.1f"|format(data.average_percentage) }}%</h3>
+                <p>Average Percentage</p>
+            </div>
+
+            <div class="subject-progress">
+                <div class="progress-info">
+                    <span>Pass Percentage</span>
+                    <strong>{{ "%.1f"|format(data.pass_percentage) }}%</strong>
+                </div>
+
+                <div class="subject-progress-track">
+                    <div class="subject-progress-fill"
+                         style="width: {{ data.pass_percentage }}%">
+                    </div>
+                </div>
+            </div>
+
+            <div class="subject-details">
+
+                <div class="subject-detail-item">
+                    <span>👨‍🎓 Students Attempted</span>
+                    <strong>{{ data.attempted_students }}</strong>
+                </div>
+
+                <div class="subject-detail-item">
+                    <span>🏆 Highest Marks</span>
+                    <strong>{{ data.highest_marks }}</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-subject">
+        <div>📚</div>
+        <h3>No Subject Data Available</h3>
+        <p>Add student results to view subject-wise analytics.</p>
+    </div>
+
+    {% endif %}
+
+</div>
+
+<!-- FACULTY ANALYTICS -->
+
+<div class="faculty-analytics">
+
+    <h2>👨‍🏫 Faculty Analytics</h2>
+
+    <p class="section-description">
+        Overview of faculty members, subject assignments and result entries.
+    </p>
+
+    <!-- FACULTY SUMMARY -->
+
+    <div class="faculty-summary">
+
+        <div class="faculty-summary-card">
+            <span>Total Faculty Members</span>
+            <h3>{{ total_faculty }}</h3>
+        </div>
+
+        <div class="faculty-summary-card">
+            <span>Total Subject Assignments</span>
+            <h3>{{ total_assignments }}</h3>
+        </div>
+
+    </div>
+
+    <!-- FACULTY DETAILS TABLE -->
+
+    <h2 style="font-size: 18px; margin-bottom: 18px;">
+        Faculty-wise Overview
+    </h2>
+
+    <div class="faculty-table-wrapper">
+
+        <table class="faculty-table">
+
+            <thead>
+                <tr>
+                    <th>Faculty Name</th>
+                    <th>Username</th>
+                    <th>Department</th>
+                    <th>Assigned Subjects</th>
+                    <th>Results Added</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for faculty in faculty_analytics %}
+
+                <tr>
+                    <td>{{ faculty.name }}</td>
+                    <td>{{ faculty.username }}</td>
+                    <td>{{ faculty.department }}</td>
+                    <td class="faculty-count">
+                        {{ faculty.assigned_subjects }}
+                    </td>
+                    <td class="faculty-count">
+                        {{ faculty.result_count }}
+                    </td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="5" class="faculty-empty">
+                        No faculty records available.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+        <!-- GRADE DISTRIBUTION -->
+        <div class="card">
+            <h2 style="font:600 21px Outfit; margin-bottom: 15px;">
+                Grade Distribution
+            </h2>
+
+            {% for grade, count in grade_distribution.items() %}
+            <div class="grade-row">
+                <span class="grade-label">Grade {{ grade }}</span>
+
+                <div class="grade-bar">
+                    <div class="grade-fill"
+                         style="width: {{ ((count * 100) / total_results) if total_results else 0 }}%;">
+                    </div>
+                </div>
+
+                <span class="grade-count">{{ count }}</span>
+            </div>
+            {% else %}
+            <div class="empty">No grade data available yet.</div>
+            {% endfor %}
+        </div>
+
+        <!-- TOP PERFORMING STUDENTS -->
+        <div class="card">
+            <h2 style="font:600 21px Outfit; margin-bottom: 15px;">
+                Top Performing Students
+            </h2>
+
+            {% for student in top_students %}
+            <div class="student-row">
+                <div>
+                    <div class="student-name">{{ student.name }}</div>
+                    <div class="student-id">{{ student.username }}</div>
+                </div>
+
+                <div class="student-score">
+                    {{ "%.1f"|format(student.percentage) }}%
+                </div>
+            </div>
+            {% else %}
+            <div class="empty">No student results available yet.</div>
+            {% endfor %}
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        GRADELY © 2026 | Smart Academic Management System
+    </footer>
+
+</div>
+</body>
+</html>

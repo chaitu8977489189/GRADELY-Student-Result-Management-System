@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRADELY | Edit Student</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #080b19;
+            color: white;
+            font-family: Inter, sans-serif;
+        }
+        .card {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 30px;
+            background: #151d36;
+            border: 1px solid #303954;
+            border-radius: 16px;
+        }
+        h1 { font: 700 27px Outfit; color: #a994ff; }
+        label { display: block; margin: 18px 0 8px; font-size: 13px; }
+        input {
+            width: 100%;
+            padding: 13px;
+            background: #11182c;
+            border: 1px solid #303954;
+            border-radius: 8px;
+            color: white;
+            outline: none;
+        }
+        input:focus { border-color: #9270ff; }
+        button, .back {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 12px 18px;
+            background: #704ee2;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .back { background: #303954; margin-left: 8px; }
+        .hint {
+            color: #aab3ca;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>Edit Student</h1>
+
+    <form method="POST">
+        <label>Full Name</label>
+        <input type="text" name="full_name" value="{{ student.full_name or '' }}" required>
+
+        <label>Department</label>
+        <input type="text" name="department" value="{{ student.department or '' }}">
+
+        <label>Semester</label>
+        <input type="number" name="semester" value="{{ student.semester or '' }}" min="1" max="12">
+
+        <label>New Password</label>
+        <input type="password" name="password" placeholder="Enter new password">
+        <div class="hint">Leave blank to keep the existing password.</div>
+
+        <button type="submit">Save Changes</button>
+        <a class="back" href="{{ url_for('manage_students') }}">Cancel</a>
+    </form>
+</div>
+</body>
+</html>

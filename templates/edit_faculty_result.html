@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Student Result | GRADELY</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #080b19;
+            color: white;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+        }
+
+        .card {
+            background: #151b30;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+        }
+
+        input {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            background: #080b19;
+            color: white;
+            border: 1px solid #303954;
+            border-radius: 7px;
+        }
+
+        button {
+            background: #7657e8;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 25px;
+        }
+
+        a {
+            color: #a99aff;
+            text-decoration: none;
+        }
+
+        .message {
+            padding: 12px;
+            margin: 10px 0;
+            background: #252d45;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="{{ url_for('faculty_results') }}">← Back to Faculty Results</a>
+
+    <div class="card">
+
+        <h1>Edit Student Result</h1>
+
+        <p><strong>Student:</strong>
+            {{ result.student.full_name or result.student.username }}
+        </p>
+
+        <p><strong>Subject:</strong> {{ result.subject }}</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <label>Maximum Marks</label>
+            <input type="number"
+                   name="max_marks"
+                   min="1"
+                   value="{{ result.max_marks }}"
+                   required>
+
+            <label>Marks Obtained</label>
+            <input type="number"
+                   name="marks_obtained"
+                   min="0"
+                   step="0.01"
+                   max="{{ result.max_marks }}"
+                   value="{{ result.marks_obtained }}"
+                   required>
+
+            <button type="submit">Update Result</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

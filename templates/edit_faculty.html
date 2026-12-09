@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Faculty | GRADELY</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #080b19;
+            color: white;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+        }
+
+        .card {
+            background: #151b30;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            background: #080b19;
+            color: white;
+            border: 1px solid #303954;
+            border-radius: 7px;
+        }
+
+        button {
+            background: #7657e8;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 22px;
+        }
+
+        a {
+            color: #a99aff;
+            text-decoration: none;
+        }
+
+        .message {
+            padding: 12px;
+            margin: 10px 0;
+            background: #252d45;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="{{ url_for('manage_faculty') }}">← Back to Faculty Management</a>
+
+    <div class="card">
+
+        <h1>Edit Faculty</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" autocomplete="off">
+
+            <label>Faculty Username</label>
+            <input type="text"
+                   value="{{ faculty.username }}"
+                   disabled>
+
+            <label>Faculty Full Name</label>
+            <input type="text"
+                   name="full_name"
+                   value="{{ faculty.full_name or '' }}"
+                   required>
+
+            <label>Department</label>
+            <input type="text"
+                   name="department"
+                   value="{{ faculty.department or '' }}"
+                   required>
+
+            <label>New Password</label>
+            <input type="password"
+                   name="password"
+                   placeholder="Leave blank to keep current password"
+                   autocomplete="new-password">
+
+            <button type="submit">Update Faculty</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

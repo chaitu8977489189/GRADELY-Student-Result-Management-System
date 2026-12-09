@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRADELY | Manage Students</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 35px;
+            background: #080b19;
+            color: white;
+            font-family: Inter, sans-serif;
+        }
+
+        .container { max-width: 1100px; margin: auto; }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        h1, h2 { font-family: Outfit, sans-serif; }
+        h1 { color: #a994ff; }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 17px;
+            background: #704ee2;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 13px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .card {
+            margin-top: 25px;
+            padding: 25px;
+            background: #151d36;
+            border: 1px solid #303954;
+            border-radius: 15px;
+            overflow-x: auto;
+        }
+
+        /* Search and Filter */
+        .search-filter-form {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            align-items: center;
+        }
+
+        .search-filter-form input,
+        .search-filter-form select {
+            padding: 12px 15px;
+            background: #080b19;
+            color: white;
+            border: 1px solid #303954;
+            border-radius: 8px;
+            font-size: 14px;
+            min-width: 200px;
+            outline: none;
+        }
+
+        .search-filter-form input:focus,
+        .search-filter-form select:focus {
+            border-color: #a994ff;
+        }
+
+        .clear-btn {
+            color: #a994ff;
+            text-decoration: none;
+            padding: 10px;
+            font-size: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #303954;
+            font-size: 13px;
+        }
+
+        th { color: #a994ff; }
+        td { color: #cbd3e8; }
+
+        .actions { display: flex; gap: 8px; }
+        .delete { background: #bd3d55; }
+        .empty { color: #9ba5c0; padding: 20px 0; }
+
+        @media(max-width: 600px) {
+            body { padding: 18px; }
+            .search-filter-form input,
+            .search-filter-form select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="header">
+        <h1>Manage Students</h1>
+        <a class="btn" href="{{ url_for('admin_dashboard') }}">← Dashboard</a>
+    </div>
+
+    <div class="card">
+        <h2>Add New Student</h2>
+
+<form method="POST" action="{{ url_for('manage_students') }}">
+    <input type="text" name="username"
+           placeholder="Hall Ticket Number" required>
+
+    <input type="text" name="full_name"
+           placeholder="Student Full Name" required>
+
+    <input type="password" name="password"
+           placeholder="Password" required>
+
+    <input type="text" name="department"
+           placeholder="Department (ECE, CSE...)" required>
+
+    <input type="number" name="semester"
+           placeholder="Semester" min="1" max="8" required>
+
+    <button type="submit">Add Student</button>
+</form>
+
+<hr>
+
+<h2>Bulk Upload Students</h2>
+
+<p style="color: #9ba5c0; font-size: 13px;">
+    Upload a CSV file to add multiple students at once.
+</p>
+
+<form method="POST"
+      action="{{ url_for('manage_students') }}"
+      enctype="multipart/form-data">
+
+    <input type="file"
+           name="student_file"
+           accept=".csv"
+           required
+           style="display: block;
+                  margin: 15px 0;
+                  padding: 12px;
+                  background: #080b19;
+                  color: white;
+                  border: 1px solid #303954;
+                  border-radius: 8px;">
+
+    <button class="btn" type="submit">
+        Upload Students
+    </button>
+
+</form>
+
+<hr>
+        <h2>Student Records</h2>
+
+        <!-- Search and Department Filter -->
+        <form method="GET" action="{{ url_for('manage_students') }}"
+              class="search-filter-form">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search by name or Hall Ticket Number..."
+                value="{{ search_query }}"
+            >
+
+            <select name="department">
+                <option value="">All Departments</option>
+
+                {% for dept in departments %}
+                <option value="{{ dept }}"
+                    {% if department_filter == dept %}selected{% endif %}>
+                    {{ dept }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <button class="btn" type="submit">Search</button>
+
+            <a class="clear-btn"
+               href="{{ url_for('manage_students') }}">Clear</a>
+        </form>
+
+        {% if students %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Full Name</th>
+                    <th>Department</th>
+                    <th>Semester</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>{{ student.username }}</td>
+                    <td>{{ student.full_name }}</td>
+                    <td>{{ student.department }}</td>
+                    <td>{{ student.semester }}</td>
+                    <td>
+                        <div class="actions">
+                            <a class="btn"
+                               href="{{ url_for('edit_student', student_id=student.id) }}">
+                                Edit
+                            </a>
+
+                            <form method="POST"
+                                  action="{{ url_for('delete_student', student_id=student.id) }}"
+                                  onsubmit="return confirm('Delete this student?');">
+
+                                <button class="btn delete" type="submit">
+                                    Delete
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% else %}
+        <p class="empty">No students found.</p>
+        {% endif %}
+
+    </div>
+</div>
+</body>
+</html>
