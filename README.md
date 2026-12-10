@@ -12,6 +12,14 @@ A web-based academic management system built using Python Flask. GRADELY provide
 
 ### Faculty Analytics
 ![Faculty Analytics](static/images/admin-dashboard-faculty-analytics.png)
+### Student Dashboard – Overview
+![Student Dashboard](static/images/student-dashboard-overview.png)
+
+### Student Performance Analytics
+![Student Performance Analytics](static/images/student-dashboard-performance-analytics.png)
+
+### Student Academic Results
+![Student Academic Results](static/images/student-dashboard-results.png)
 ## Features
 
 ### Admin Module
